@@ -1,0 +1,361 @@
+/* =========================================
+   1. RESET Y VARIABLES GLOBALES (MOBILE-FIRST)
+   ========================================= */
+:root {
+  --color-primario: #9e1b32; /* Rojo carmesí bandera de Murcia */
+  --color-primario-oscuro: #751223;
+  --color-fondo: #f8f9fa;
+  --color-tarjeta: #ffffff;
+  --color-texto: #222222;
+  --color-texto-suave: #555555;
+  --radio-borde: 14px;
+  --sombra-suave: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --curva-bezier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* =========================================
+   2. ESTRUCTURA BASE MÓVIL (< 600px)
+   ========================================= */
+.cabecera-principal {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.cabecera-principal h1 {
+  font-size: 1.8rem;
+  letter-spacing: -0.5px;
+}
+
+.cabecera-principal p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+/* Menú lateral adaptado a móvil como barra horizontal */
+.menu-lateral {
+  background-color: var(--color-tarjeta);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.menu-lateral h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  margin-bottom: 0.5rem;
+}
+
+.menu-lateral ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-lateral a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--color-texto);
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  background-color: #eeeeee;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.activo {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+/* Galería móvil: 1 sola columna con Flexbox */
+.galeria-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  flex: 1;
+}
+
+/* Clase preparada para reordenación futura mediante JavaScript */
+.tarjeta-municipio.tarjeta-destacada {
+  order: -1;
+}
+
+/* =========================================
+   3. TARJETAS Y MICROINTERACCIONES (UI/UX)
+   ========================================= */
+.tarjeta-municipio {
+  background-color: var(--color-tarjeta);
+  border: 1px solid #e6e6e6;
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--curva-bezier), box-shadow 0.4s var(--curva-bezier);
+}
+
+/* Hover y foco de teclado accesible */
+.tarjeta-municipio:hover,
+.tarjeta-municipio:focus-within {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.tarjeta-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.tarjeta-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--curva-bezier), filter 0.35s ease;
+}
+
+/* Oscurecimiento y zoom sutil de imagen al hacer hover */
+.tarjeta-municipio:hover .tarjeta-media img,
+.tarjeta-municipio:focus-within .tarjeta-media img {
+  filter: brightness(0.45);
+  transform: scale(1.05);
+}
+
+/* Capa de interacción estilo Pinterest */
+.capa-pinterest {
+  position: absolute;
+  inset: 0;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.35s var(--curva-bezier);
+}
+
+.tarjeta-municipio:hover .capa-pinterest,
+.tarjeta-municipio:focus-within .capa-pinterest {
+  opacity: 1;
+}
+
+.descripcion-municipio {
+  font-size: 0.92rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.acciones-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Ocultamos el checkbox nativo pero mantenemos su funcionalidad */
+.check-favorito {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-accion {
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-like {
+  background-color: #ffffff;
+  color: var(--color-texto);
+}
+
+.btn-like:hover {
+  background-color: #f0f0f0;
+}
+
+/* EFECTO PERMANENTE AL HACER CLIC (:checked) */
+.check-favorito:checked + .btn-like,
+.btn-like.is-liked {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.btn-enlace {
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-enlace:hover {
+  background-color: #000000;
+}
+
+.tarjeta-info {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tarjeta-info h3 {
+  font-size: 1.1rem;
+}
+
+.tarjeta-info span {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  background-color: #f1f1f1;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+
+.pie-pagina {
+  background-color: #222222;
+  color: #dddddd;
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+/* =========================================
+   4. MEDIA QUERIES (SINTAXIS DE RANGOS MODERNA)
+   ========================================= */
+
+/* TABLETA: De 600px hasta 800px (2 columnas) */
+@media (width >= 600px) and (width <= 800px) {
+  .galeria-contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ESCRITORIO: Mayor de 800px (Grid estructural + Galería Flexbox fluida) */
+@media (width > 800px) {
+  body {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "cabecera cabecera"
+      "aside    main"
+      "footer   footer";
+  }
+
+  .cabecera-principal {
+    grid-area: cabecera;
+  }
+
+  .menu-lateral {
+    grid-area: aside;
+    border-bottom: none;
+    border-right: 1px solid #e0e0e0;
+    padding: 1.5rem;
+  }
+
+  .menu-lateral ul {
+    flex-direction: column;
+  }
+
+  .menu-lateral a {
+    display: block;
+    border-radius: 8px;
+  }
+
+  .galeria-contenedor {
+    grid-area: main;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+
+  .tarjeta-municipio {
+    flex: 1 1 280px;
+    max-width: 380px;
+  }
+
+  .pie-pagina {
+    grid-area: footer;
+  }
+}
+
+/* =========================================
+   5. ESTILOS DE IMPRESIÓN
+   ========================================= */
+@media print {
+  body {
+    display: block;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .menu-lateral,
+  .acciones-tarjeta {
+    display: none !important;
+  }
+
+  .cabecera-principal {
+    background-color: #ffffff;
+    color: #000000;
+    border-bottom: 2px solid #000000;
+    padding: 0 0 1rem 0;
+  }
+
+  .galeria-contenedor {
+    display: block;
+    padding: 1rem 0;
+  }
+
+  .tarjeta-municipio {
+    box-shadow: none;
+    border: 1px solid #cccccc;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+  }
+
+  /* Mostramos la descripción directamente en papel sin hover */
+  .capa-pinterest {
+    position: static;
+    opacity: 1;
+    color: #000000;
+    padding: 0.75rem 1.25rem 0;
+  }
+
+  .descripcion-municipio {
+    text-shadow: none;
+  }
+}

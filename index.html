@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="MurciaGram: Descubre el patrimonio histórico, natural y gastronómico de los municipios de la Región de Murcia a través de una galería visual.">
+  
+  <!-- Open Graph básico -->
+  <meta property="og:title" content="MurciaGram - El Pinterest de la Región de Murcia">
+  <meta property="og:description" content="Inspiración visual sobre los rincones, monumentos y gastronomía de los 45 municipios murcianos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+
+  <title>MurciaGram | Turismo e Inspiración de la Región de Murcia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="cabecera-principal">
+    <h1>MurciaGram</h1>
+    <p>Explora la esencia histórica, natural y gastronómica de nuestra tierra</p>
+  </header>
+
+  <aside class="menu-lateral">
+    <nav aria-label="Filtros por comarca">
+      <h2>Comarcas</h2>
+      <ul>
+        <li><a href="#todas" class="activo">Todas las zonas</a></li>
+        <li><a href="#huerta">Huerta de Murcia</a></li>
+        <li><a href="#campo-cartagena">Campo de Cartagena</a></li>
+        <li><a href="#alto-guadalentin">Alto Guadalentín</a></li>
+        <li><a href="#noroeste">Noroeste</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="galeria-contenedor" id="todas">
+    
+    <!-- Tarjeta 1: Murcia -->
+    <article class="tarjeta-municipio" data-id="murcia">
+      <figure class="tarjeta-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/murcia-mobile.jpg">
+          <img src="assets/img/murcia-desktop.jpg" alt="Fachada barroca de la Catedral de Santa María en Murcia" loading="eager">
+        </picture>
+        
+        <figcaption class="capa-pinterest">
+          <p class="descripcion-municipio">La Catedral de Santa María combina estilos gótico, renacentista y una monumental fachada barroca en pleno corazón de la capital.</p>
+          
+          <nav class="acciones-tarjeta" aria-label="Opciones de Murcia">
+            <input type="checkbox" id="fav-murcia" class="check-favorito">
+            <label for="fav-murcia" class="btn-accion btn-like" title="Guardar en favoritos">
+              ♥ Me gusta
+            </label>
+            <a href="https://www.turismodemurcia.es" target="_blank" rel="noopener noreferrer" class="btn-accion btn-enlace" title="Web oficial de turismo">
+              ↗ Web oficial
+            </a>
+          </nav>
+        </figcaption>
+      </figure>
+      <header class="tarjeta-info">
+        <h3>Murcia</h3>
+        <span>Huerta de Murcia</span>
+      </header>
+    </article>
+
+    <!-- Tarjeta 2: Cartagena -->
+    <article class="tarjeta-municipio" data-id="cartagena">
+      <figure class="tarjeta-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/cartagena-mobile.jpg">
+          <img src="assets/img/cartagena-desktop.jpg" alt="Gradas del Teatro Romano de Cartagena" loading="lazy">
+        </picture>
+        
+        <figcaption class="capa-pinterest">
+          <p class="descripcion-municipio">El Teatro Romano, construido en tiempos de Augusto, es una de las joyas arqueológicas más visitadas del Mediterráneo.</p>
+          
+          <nav class="acciones-tarjeta" aria-label="Opciones de Cartagena">
+            <input type="checkbox" id="fav-cartagena" class="check-favorito">
+            <label for="fav-cartagena" class="btn-accion btn-like" title="Guardar en favoritos">
+              ♥ Me gusta
+            </label>
+            <a href="https://turismo.cartagena.es" target="_blank" rel="noopener noreferrer" class="btn-accion btn-enlace" title="Web oficial de turismo">
+              ↗ Web oficial
+            </a>
+          </nav>
+        </figcaption>
+      </figure>
+      <header class="tarjeta-info">
+        <h3>Cartagena</h3>
+        <span>Campo de Cartagena</span>
+      </header>
+    </article>
+
+    <!-- Tarjeta 3: Lorca -->
+    <article class="tarjeta-municipio" data-id="lorca">
+      <figure class="tarjeta-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/lorca-mobile.jpg">
+          <img src="assets/img/lorca-desktop.jpg" alt="Fortaleza del Sol y Castillo de Lorca" loading="lazy">
+        </picture>
+        
+        <figcaption class="capa-pinterest">
+          <p class="descripcion-municipio">Conocida como la Ciudad del Sol, destaca por su imponente fortaleza medieval y su Semana Santa declarada de Interés Turístico Internacional.</p>
+          
+          <nav class="acciones-tarjeta" aria-label="Opciones de Lorca">
+            <input type="checkbox" id="fav-lorca" class="check-favorito">
+            <label for="fav-lorca" class="btn-accion btn-like" title="Guardar en favoritos">
+              ♥ Me gusta
+            </label>
+            <a href="https://www.lorcaturismo.es" target="_blank" rel="noopener noreferrer" class="btn-accion btn-enlace" title="Web oficial de turismo">
+              ↗ Web oficial
+            </a>
+          </nav>
+        </figcaption>
+      </figure>
+      <header class="tarjeta-info">
+        <h3>Lorca</h3>
+        <span>Alto Guadalentín</span>
+      </header>
+    </article>
+
+    <!-- Tarjeta 4: Caravaca de la Cruz -->
+    <article class="tarjeta-municipio" data-id="caravaca">
+      <figure class="tarjeta-media">
+        <picture>
+          <source media="(width <= 600px)" srcset="assets/img/caravaca-mobile.jpg">
+          <img src="assets/img/caravaca-desktop.jpg" alt="Santuario de la Vera Cruz en Caravaca" loading="lazy">
+        </picture>
+        
+        <figcaption class="capa-pinterest">
+          <p class="descripcion-municipio">Ciudad Santa y destino de peregrinación jubilar, coronada por la Real Basílica-Santuario de la Santísima y Vera Cruz.</p>
+          
+          <nav class="acciones-tarjeta" aria-label="Opciones de Caravaca">
+            <input type="checkbox" id="fav-caravaca" class="check-favorito">
+            <label for="fav-caravaca" class="btn-accion btn-like" title="Guardar en favoritos">
+              ♥ Me gusta
+            </label>
+            <a href="https://www.turismocaravaca.com" target="_blank" rel="noopener noreferrer" class="btn-accion btn-enlace" title="Web oficial de turismo">
+              ↗ Web oficial
+            </a>
+          </nav>
+        </figcaption>
+      </figure>
+      <header class="tarjeta-info">
+        <h3>Caravaca de la Cruz</h3>
+        <span>Noroeste</span>
+      </header>
+    </article>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <p>&copy; 2026 MurciaGram — Consejería de Turismo de la Región de Murcia</p>
+  </footer>
+
+</body>
+</html>
